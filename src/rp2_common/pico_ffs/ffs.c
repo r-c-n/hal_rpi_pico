@@ -6,7 +6,9 @@
 
 #include <string.h>
 
+#ifndef __ZEPHYR__
 #include "pico/stdlib.h"
+#endif
 #include "pico/flash.h"
 #include "hardware/flash.h"
 #include "pico/bootrom.h"
