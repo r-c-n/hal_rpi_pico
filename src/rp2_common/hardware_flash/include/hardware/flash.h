@@ -182,7 +182,7 @@ static inline void flash_do_cmd(const uint8_t *txbuf, uint8_t *rxbuf, size_t cou
 
 void flash_flush_cache(void);
 
-#if !PICO_RP2040
+#if !PICO_RP2040 || PICO_COMBINED_DOCS
 typedef void (*qmi_setup_function_t)(void);
 
 /*! \brief Set the function to be called to setup the QMI CS1 configuration
@@ -316,7 +316,20 @@ uint flash_devinfo_get_cs_gpio(uint cs);
  */
 void flash_devinfo_set_cs_gpio(uint cs, uint gpio);
 
-#endif // !PICO_RP2040
+/*! \brief Program an invalid block to a B partition
+ *  \ingroup hardware_flash
+ *
+ * Programs a \ref PICOBIN_INVALID_BLOCK to the B partition of a given A/B pair
+ * 
+ * This could be useful when you need to put a block loop in a partition to use \ref rom_pick_ab_partition(),
+ * but do not want that block loop to be bootable
+ *
+ * \param pi_a The A partition index
+ * \return 0 on success, non-zero on error
+ */
+int flash_program_invalid_block_to_b_partition(uint pi_a);
+
+#endif // !PICO_RP2040 || PICO_COMBINED_DOCS
 
 #ifdef __cplusplus
 }
